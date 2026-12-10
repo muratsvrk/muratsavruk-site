@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Murat Savruk - Kontrol ve Otomasyon, Gömülü Sistemler ve Elektronik Projeleri"
+    />
+    <title>Murat Savruk | Kişisel Web Sitesi</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-hover: #273549;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-dark: #0284c7;
+        --border: #334155;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Üst Menü */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.5px;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      /* Genel Konteyner */
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      section {
+        padding: 4.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      section:last-of-type {
+        border-bottom: none;
+      }
+
+      h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+      }
+
+      h2::after {
+        content: "";
+        display: block;
+        width: 48px;
+        height: 3px;
+        background: var(--accent);
+        margin-top: 0.5rem;
+        border-radius: 2px;
+      }
+
+      /* Giriş (Hero) Alanı */
+      .hero {
+        padding: 6rem 0 5rem;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.12);
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero h1 {
+        font-size: 2.75rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.15rem;
+        max-width: 650px;
+        margin-bottom: 2rem;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.4rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #0f172a;
+      }
+
+      .btn-primary:hover {
+        background: #7dd3fc;
+        text-decoration: none;
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-hover);
+        text-decoration: none;
+      }
+
+      /* Hakkımda ve Yetkinlikler */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .about-text p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .skills-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+
+      .skills-box h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .tag {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 0.35rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+      }
+
+      /* Projeler Kartları */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+      }
+
+      .card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--accent);
+      }
+
+      /* İletişim */
+      .contact-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        margin-top: 0.5rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Mobil Uyum */
+      @media (max-width: 720px) {
+        .hero h1 {
+          font-size: 2.1rem;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        nav ul {
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <a href="#" class="logo">Murat<span>Savruk</span></a>
+        <nav>
+          <ul>
+            <li><a href="#hakkimda">Hakkımda</a></li>
+            <li><a href="#projeler">Projeler</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Giriş Bölümü -->
+      <section class="hero">
+        <span class="badge"
+          >Kontrol ve Otomasyon • Elektronik &amp; Gömülü Sistemler</span
+        >
+        <h1>Merhaba, ben Murat Savruk.</h1>
+        <p>
+          Kayseri Üniversitesi Kontrol ve Otomasyon öğrencisiyim. Gömülü
+          sistemler, elektronik devre tasarımları ve teknik projelerin yanı sıra
+          amatör olarak resim ve hat sanatlarıyla ilgileniyor, elektro gitar
+          çalıyorum.
+        </p>
+        <div class="btn-group">
+          <a href="#projeler" class="btn btn-primary">Projelerimi İncele</a>
+          <a href="#iletisim" class="btn btn-secondary">İletişime Geç</a>
+        </div>
+      </section>
+
+      <!-- Hakkımda Bölümü -->
+      <section id="hakkimda">
+        <h2>Hakkımda</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Kontrol ve Otomasyon programında eğitimime devam ederken
+              endüstriyel otomasyon, sensör entegrasyonu ve gömülü yazılım
+              geliştirme alanlarında kendimi geliştiriyorum.
+            </p>
+            <p>
+              Teknik çalışmalarımın yanında elektro gitar çalıyor ve müzik
+              üretimiyle ilgileniyorum. Öğrendiğim yeni teknolojileri ve devre
+              uygulamalarını bu sayfada düzenli olarak bir araya getiriyorum.
+            </p>
+          </div>
+          <div class="skills-box">
+            <h3>Odak Alanları &amp; Araçlar</h3>
+            <div class="tags">
+              <span class="tag">Kontrol &amp; Otomasyon</span>
+              <span class="tag">ESP32 / ESP32-CAM</span>
+              <span class="tag">STM32</span>
+              <span class="tag">Arduino &amp; C</span>
+              <span class="tag">Analog / Dijital Devreler</span>
+              <span class="tag">Sensör Sistemleri</span>
+              <span class="tag">HTML &amp; CSS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projeler Bölümü -->
+      <section id="projeler">
+        <h2>Projeler ve Çalışmalar</h2>
+        <div class="projects-grid">
+          <article class="card">
+            <div>
+              <h3>ESP32 Sensör İzleme Sistemi</h3>
+              <p>
+                Ortam verilerini gerçek zamanlı okuyan, kablosuz ağ üzerinden
+                veri aktaran mikrodenetleyici uygulaması.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>ESP32 • C/C++</span>
+              <a href="#iletisim">Detaylar →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>NE555 &amp; CD4017 Yürüyen Işık Devresi</h3>
+              <p>
+                Astable modda çalışan 555 zamanlayıcı entegresi ve sayıcı
+                entegre ile tasarlanmış ayarlanabilir hız kontrollü LED devresi.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>Elektronik • Devre Tasarımı</span>
+              <a href="#iletisim">Detaylar →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>STM32 Gömülü Sistem Uygulamaları</h3>
+              <p>
+                Donanım kesmeleri, zamanlayıcılar ve çevre birimleri üzerine
+                geliştirilen temel gömülü yazılım çalışmaları.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>STM32 • Gömülü C</span>
+              <a href="#iletisim">Detaylar →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- İletişim Bölümü -->
+      <section id="iletisim">
+        <h2>İletişim</h2>
+        <div class="contact-box">
+          <p style="color: var(--muted)">
+            Projeler, teknik konular veya iş birlikleri için aşağıdaki
+            kanallardan bana ulaşabilirsin.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:iletisim@muratsavruk.com"
+              >📧 iletisim@muratsavruk.com</a
+            >
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >💻 GitHub Profilim</a
+            >
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >🔗 LinkedIn</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Murat Savruk. Tüm hakları saklıdır.</footer>
+  </body>
+</html>
